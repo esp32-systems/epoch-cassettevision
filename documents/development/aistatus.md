@@ -6,7 +6,7 @@ Read this first. It is for whoever picks the project up.
 
 ## What it is
 
-An emulator of Epoch's Cassette Vision (µPD777), for the Olimex ESP32-P4-PC and for the PC with SDL3, with an assembler and other tools for writing new cartridges. Phases 0 to 4 of the plan are done, and most of 6 (`plans.md`). Next is comparing it with PD777 and the videos.
+An emulator of Epoch's Cassette Vision (µPD777), for the Olimex ESP32-P4-PC and for the PC with SDL3, with an assembler and other tools for writing new cartridges. Phases 0 to 4 of the plan are done, and most of 6 (`plans.md`). It has been compared with PD777 and the videos (`validation.md`).
 
 It follows the reference design, `/aux/systems/common/reference.md`.
 
@@ -72,7 +72,6 @@ What follows was written as it was done, on 19th December 2026. Names of files a
 - **Still to do:**
   - `control.py` / control part;
   - gun crosshair;
-  - checking against PD777 and the videos (Phase 5);
   - the PNG → pattern converter, samples and a programming guide (Phase 6);
   - plan.md and hardware.md §8 updates;
   - `make carts`.

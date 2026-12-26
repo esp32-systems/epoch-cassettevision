@@ -4,6 +4,7 @@ Newest first.
 
 ## 26th December 2026 : version 1.1
 
+- **Compared with PD777 and the designer's videos** : the pictures are the same as PD777's, and the speed the same as the videos'.
 - **The board's green LED flashes while something loads.**
 - **The menu doesn't flash** as the selection moves : only the rows that changed are drawn.
 - **In a list of files, a letter goes to the first name that starts with it**, and again to the next.
