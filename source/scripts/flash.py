@@ -17,7 +17,7 @@
 #
 import glob,os,shutil,subprocess,sys,tempfile
 
-REPOSITORY = "esp32-systems/cassette-vision"
+REPOSITORY = "esp32-systems/epoch-cassettevision"
 NAME = "cassvision-board"
 
 def Esptool():
