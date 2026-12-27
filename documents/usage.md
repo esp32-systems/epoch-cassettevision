@@ -95,26 +95,15 @@ Scroll Lock stops the chip and shows the debugger : the code from PC, in the ord
 | F2 | Code address back to PC |
 | F1 | Reset |
 | 0-9, A-F | Type a code address ; with SHIFT or CTRL, the RAM's |
+| Up, Down | The RAM, a row back or on |
 | TAB (held) | Show the game |
 
 ## Controlling it from the PC
 
-`source/scripts/control.py` controls the emulator, on the board over its USB-C cable or on the PC (`-r`, with the emulator started with `-control`). Run it alone for all the commands.
-
-| Command | |
-| --- | --- |
-| `ls`, `get`, `put`, `rm`, `mv`, `mkdir` | Files on the SD card |
-| `play <file>` | Copy a cartridge from the PC to the SD card, and put it in |
-| `cart [file]` | Put one in that is there, or take it out. `cart ?` says which is in |
-| `hold <controls> [frames]` | Hold controls, such as `l1l+p1` |
-| `course`, `dial`, `aim` | The slide switch, a dial, and the gun |
-| `key <keys>` | Press keys |
-| `menu`, `shot [file]` | What the menu shows ; save the display, as a PNG file |
-| `reset`, `pause`, `resume`, `run <frames>`, `speed [n]`, `status` | |
-| `regs`, `peek`, `poke`, `rom` | The registers, the RAM, and the program |
-| `bench`, `cores` | How fast it goes, and what each core is doing |
+`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. It copies files, starts programs, presses keys, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
 
 ```
-python3 source/scripts/control.py play game.cvc
-python3 source/scripts/control.py hold start 10
+control.py try game.cvc   copy a cartridge to the SD card, and put it in
+control.py joy start:10   press START for 10 frames
+control.py shot           save the display, as shot.png
 ```

@@ -71,6 +71,13 @@ static void _LowerCase(char *p) {
     }
 }
 
+static uint64_t frameStart = 0;                                                     // The cycle count when this frame began
+
+/**
+ * @brief      The machine calls this when each frame begins.
+ */
+void DBGNewFrame(void) { if (dbg.machine != NULL) frameStart = dbg.machine->cpu.cycles; }
+
 /**
  * @brief      Fill the grid with the debugger screen.
  */
@@ -115,7 +122,7 @@ void DBGDrawScreen(void) {
     if (dbg.breakpoint >= 0) snprintf(buffer,sizeof(buffer),"%03X",dbg.breakpoint); else strcpy(buffer,"---");
     Text(34,r,buffer,DBG_DATA,DBG_BACKGROUND);
     r++;
-    Labelled(0,r,"CY","%010u",(unsigned)cpu->cycles);
+    Labelled(0,r,"CY","%u",(unsigned)(cpu->cycles < frameStart ? cpu->cycles : cpu->cycles - frameStart));
     Labelled(17,r,"FRAME","%u",(unsigned)m->video.frameCount);
     for (int row = 0;row < MEMORY_LINES;row++) {                                    // RAM, 16 bytes (4 groups) a row
         int base = (dbg.dataAddress + row * 16) & 0x7F;

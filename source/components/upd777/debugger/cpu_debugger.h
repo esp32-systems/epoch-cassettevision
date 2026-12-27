@@ -27,5 +27,6 @@ void DBGSetMachine(CVMACHINE *machine,void (*reset)(void));
 void DBGSetIdle(void (*function)(void));                                            // Called all the time while stopped
 void DBGStartStopped(void);                                                         // Start in the debugger (-debug)
 bool DBGRunField(void);                                                             // CVMRunField(), under the debugger
+void DBGNewFrame(void);                                                             // The machine : a frame begins (CY counts from it)
 bool DBGIsShowing(void);                                                            // The debugger's screen is on the display.
 bool DBGIsStopped(void);

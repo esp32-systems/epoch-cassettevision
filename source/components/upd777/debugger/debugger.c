@@ -81,7 +81,9 @@ static void _Stop(void) {
  */
 static void _StepOne(void) {
     CVMACHINE *m = dbg.machine;
-    do { CVMStep(m); } while (m->cpu.skip);
+    do {
+        if (CVMStep(m) & CVV_EVENT_FIELD) DBGNewFrame();
+    } while (m->cpu.skip);
 }
 
 /**
@@ -151,6 +153,10 @@ static void _Keys(void) {
             dbg.breakpoint = (dbg.breakpoint == dbg.codeAddress) ? -1 : dbg.codeAddress;
             changed = true;
         }
+        if (PRESSED(KEY_UP) || PRESSED(KEY_DOWN)) {                                 // The memory, a row up or down.
+            dbg.dataAddress = (dbg.dataAddress + (PRESSED(KEY_UP) ? -0x10 : 0x10)) & 0x70;
+            changed = true;
+        }
         bool showing = !keys[KEY_TAB];                                              // TAB held : the display.
         if (showing != dbg.showing) { dbg.showing = showing;changed = true; }
     }
@@ -175,6 +181,7 @@ static bool _RunToBreak(void) {
     for (int cycles = 0;cycles < 2 * 264 * CVV_CYCLES_PER_LINE;cycles++) {          // (Two fields at most.)
         const int events = CVMStep(m);
         if (events & CVV_EVENT_FRAME) frame = true;
+        if (events & CVV_EVENT_FIELD) DBGNewFrame();
         if (!m->cpu.skip && (m->cpu.pc == dbg.breakpoint || m->cpu.pc == dbg.stepBreakpoint)) { _Stop();break; }
         if (events & CVV_EVENT_FIELD) break;
     }
@@ -220,6 +227,10 @@ bool DBGRunField(void) {
         _Keys();
         if (COMClock() - lastDraw >= 100) _Redraw();
     }
-    if (dbg.breakpoint < 0 && dbg.stepBreakpoint < 0) return CVMRunField(dbg.machine); // Nothing to stop at
+    if (dbg.breakpoint < 0 && dbg.stepBreakpoint < 0) {                             // Nothing to stop at
+        const bool frame = CVMRunField(dbg.machine);
+        DBGNewFrame();
+        return frame;
+    }
     return _RunToBreak();
 }
