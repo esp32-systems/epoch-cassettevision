@@ -26,7 +26,7 @@ python3 source/scripts/cvpattern.py toasm sheet.png patterns.inc    # draw your 
   - `-w out.wav` records the sound.
   - `-S prefix` takes a screenshot of every frame.
 - On the board, copy the `.cvc` file to the SD card, or send it there and start it with
-  `python3 source/scripts/control.py play game.cvc`.
+  `python3 source/scripts/control.py try game.cvc`.
 
 ## 2. The machine
 

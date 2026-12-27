@@ -42,7 +42,7 @@ A command is a line of text: a word, then its arguments, separated by spaces. Ev
 | `PROFILE` | The main loop's time, in CPU cycles, divided into the machine, the video, the controls, control, the menu and updating |
 | `TASKS` | FreeRTOS's tasks and the time each has had since the last `TASKS` (board only) |
 
-control.py turns these into the commands in `../usage.md`. Its `bench` and `cores` commands use `SPEED`, `STATS`, `PROFILE` and `TASKS` to measure the board.
+control.py turns these into the commands in `../control.md`. Its `bench` and `cores` commands use `SPEED`, `STATS`, `PROFILE` and `TASKS` to measure the board.
 
 ## Files
 
