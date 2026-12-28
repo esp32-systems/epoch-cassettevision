@@ -5,6 +5,7 @@ Newest first.
 ## 28th December 2026 : version 1.3
 
 - **On the SD card, everything is in `/epoch-cassettevision`.** It was `/cassvision`. Move yours, or it won't find them.
+- **The menu's lists start in `/epoch-cassettevision`**, if it is there and nothing has been chosen yet, and not at the top of the card. The cartridges are looked for in `carts` in it, not in `/carts`.
 
 ## 28th December 2026 : version 1.2
 

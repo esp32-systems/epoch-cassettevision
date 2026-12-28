@@ -56,7 +56,7 @@ Espressif, who make the board's processor, have a web page called esptool-js tha
 
 ### Adding the cartridges
 
-The download has a folder called `carts`, with the 11 games in it. Put the board's SD card in your PC, and copy `carts` on to it. Your own cartridges (`.cvc`) can go in any folder. Then put the card back in the board. Press Print Screen for the menu, choose "Cartridge", and pick one.
+The download has a folder called `carts`, with the 11 games in it. Put the board's SD card in your PC, make a folder called `epoch-cassettevision` on it, and copy `carts` into that. Your own cartridges (`.cvc`) can go in any folder. Then put the card back in the board. Press Print Screen for the menu, choose "Cartridge", and pick one.
 
 ### Updating
 
