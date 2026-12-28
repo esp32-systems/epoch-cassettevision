@@ -128,10 +128,9 @@ void DBGDrawScreen(void) {
         int base = (dbg.dataAddress + row * 16) & 0x7F;
         snprintf(buffer,sizeof(buffer),"%02X",base);
         Text(0,MEMORY_ROW + row,buffer,DBG_ADDRESS,DBG_BACKGROUND);
-        for (int g = 0;g < 4;g++) {
-            const uint8_t *p = &cpu->ram[base + g * 4];
-            snprintf(buffer,sizeof(buffer),"%02X%02X%02X%02X",p[0],p[1],p[2],p[3]);
-            Text(3 + g * 9,MEMORY_ROW + row,buffer,DBG_DATA,DBG_BACKGROUND);
+        for (int i = 0;i < 16;i++) {
+            snprintf(buffer,sizeof(buffer),"%02X",cpu->ram[base + i]);
+            Text(3 + i * 3 + i / 4,MEMORY_ROW + row,buffer,DBG_DATA,DBG_BACKGROUND);
         }
     }
 }
