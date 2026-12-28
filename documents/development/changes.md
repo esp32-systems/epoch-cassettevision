@@ -2,9 +2,9 @@
 
 Newest first.
 
-## Not released yet
+## 28th December 2026 : version 1.3
 
-- **On the SD card, everything is in `/epoch-cassettevision`.** It was `/cassvision` for the rest. Move yours, or it won't find them.
+- **On the SD card, everything is in `/epoch-cassettevision`.** It was `/cassvision`. Move yours, or it won't find them.
 
 ## 28th December 2026 : version 1.2
 
