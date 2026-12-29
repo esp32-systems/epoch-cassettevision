@@ -2,14 +2,12 @@
 
 Newest first.
 
-## Since version 1.3
+## 29th December 2026 : version 1.3
 
 - **A quick tap of Scroll Lock always stops it for the debugger**, and quick taps of the debugger's own keys work too. One that was let go before the debugger looked was missed.
-
-## 28th December 2026 : version 1.3
-
 - **On the SD card, everything is in `/epoch-cassettevision`.** It was `/cassvision`. Move yours, or it won't find them.
 - **The menu's lists start in `/epoch-cassettevision`**, if it is there and nothing has been chosen yet, and not at the top of the card. The cartridges are looked for in `carts` in it, not in `/carts`.
+- **The lists of files show everything.** What can't be used here is grey, after the rest.
 
 ## 28th December 2026 : version 1.2
 
