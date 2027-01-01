@@ -4,7 +4,7 @@
   -frames <n>      run for n frames (59.94 a second), then close
   -screenshot <file>   save the display, as a PPM file on the PC, when it closes
   -dump <file>     save the RAM and registers when it closes
-  -start <n>       press START for 10 frames from frame n
+  -pressstart <n>  press START for 10 frames from frame n
   -random <seed>   press the controls at random : the same seed is the same every time
 START is Return, SELECT Space, AUX Backspace, COURSE 1-5. Player 1 : the cursor keys or WASD, and
 K M I J ; or gamepad 1. Player 2 : gamepad 2. The dials : up and down, or the mouse. The gun : the

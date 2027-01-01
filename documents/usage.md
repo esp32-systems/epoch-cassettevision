@@ -25,12 +25,14 @@ With no cartridge in, it starts with the list of them. Choose one, and press STA
 
 | Option | Does |
 | --- | --- |
+| `<file>` | Start this file, from anywhere on the PC. It can be before or after the options |
+| `-start <file>` | Start one that is on the storage |
 | `-cart <file>`, or `-load` | Put a cartridge in |
 | `-speed <n>` | Run at n times the speed, 1 to 16. 0 or `max` is as fast as it will go |
 | `-frames <n>` | Close after n frames (59.94 a second) |
 | `-screenshot <file>` | Save the display, as a PPM file, when it closes |
 | `-dump <file>` | Save the RAM and registers, when it closes |
-| `-start <n>` | Press START for 10 frames, from frame n |
+| `-pressstart <n>` | Press START for 10 frames, from frame n |
 | `-random <seed>` | Press the controls at random. The same seed is the same every time |
 | `-control [port]` | Listen for `control.py` on TCP port 6565, or another |
 | `-debug` | Start in the debugger, stopped |
@@ -41,7 +43,7 @@ With no cartridge in, it starts with the list of them. Choose one, and press STA
 
 ```
 build/cassvision -cart disks/carts/galaxian.cvc
-build/cassvision -headless -cart game.cvc -start 60 -speed 0 -frames 600 -screenshot out.ppm
+build/cassvision -headless -cart game.cvc -pressstart 60 -speed 0 -frames 600 -screenshot out.ppm
 ```
 
 ## Keys

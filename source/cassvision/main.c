@@ -20,7 +20,7 @@
 //          -frames <n>         Run for n frames, then close
 //          -screenshot <file>  Save the display (a PPM file on the PC) when it closes
 //          -dump <file>        Save the RAM and registers when it closes
-//          -start <n>          Press START for 10 frames, from frame n
+//          -pressstart <n>     Press START for 10 frames, from frame n
 //          -random <seed>      Press the controls at random
 //
 
@@ -48,7 +48,7 @@ static void _Options(void) {
         if (strcmp(option,"-screenshot") == 0) screenshot = value;
         if (strcmp(option,"-dump") == 0) dumpFile = value;
         if (strcmp(option,"-frames") == 0) framesOption = atoi(value);
-        if (strcmp(option,"-start") == 0) startOption = atoi(value);
+        if (strcmp(option,"-pressstart") == 0) startOption = atoi(value);
         if (strcmp(option,"-random") == 0) randomOption = strtoul(value,NULL,0);
     }
 }
