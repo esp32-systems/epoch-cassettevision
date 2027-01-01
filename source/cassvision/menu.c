@@ -93,7 +93,7 @@ static bool drawBox = true;                                                     
 #ifdef RUNTIME
 #define CARTRIDGES      "/carts"
 #else
-#define CARTRIDGES      "/epoch-cassettevision/carts"
+#define CARTRIDGES      "/software/epoch-cassettevision/carts"
 #endif
 
 /**
@@ -101,7 +101,7 @@ static bool drawBox = true;                                                     
  */
 static void _StartAtHome(void) {
     FSOBJECTINFO info;
-    if (strcmp(directory,"/") == 0 && FSStatus("/epoch-cassettevision",&info) >= 0 && info.isDirectory) strcpy(directory,"/epoch-cassettevision");
+    if (strcmp(directory,"/") == 0 && FSStatus("/software/epoch-cassettevision",&info) >= 0 && info.isDirectory) strcpy(directory,"/software/epoch-cassettevision");
 }
 
 // *******************************************************************************************

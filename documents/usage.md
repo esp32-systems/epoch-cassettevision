@@ -80,7 +80,7 @@ Print Screen opens it over the game, which stops until it is closed. Up and Down
 | Course | The slide switch, 1 to 5 |
 | Speed | Normal, 2, 4 or 8 times, or Turbo |
 
-The settings are kept in `cassvision.cfg` (on the SD card, in `/epoch-cassettevision`).
+The settings are kept in `cassvision.cfg` (on the SD card, in `/software/epoch-cassettevision`).
 
 ## The debugger
 

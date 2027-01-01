@@ -29,7 +29,7 @@ REGISTER_ROW = 10
 JOYSTICK = { "start":0x01,"select":0x02,"aux":0x04,"l1l":0x08,"l1r":0x10,"l2l":0x20,"l2r":0x40,  # HOLD's bits
              "p1":0x80,"p2":0x100,"p3":0x200,"p4":0x400,"gun":0x800 }
 PLAYERS = {}
-START_DIRECTORY = "/epoch-cassettevision/carts"
+START_DIRECTORY = "/software/epoch-cassettevision/carts"
 
 @Command("cart [name | -]","what cartridge is in, or change it","media",(0,1))
 def Cart(link,storage,words,args):

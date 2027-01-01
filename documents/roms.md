@@ -4,7 +4,7 @@ The Cassette Vision has no ROM of its own. Its whole computer, a µPD777, was in
 
 ## Where they go
 
-**Anywhere on the SD card**, though it looks in `/epoch-cassettevision/carts` first. On the PC the "SD card" is the `-storage` directory.
+**Anywhere on the SD card**, though it looks in `/software/epoch-cassettevision/carts` first. On the PC the "SD card" is the `-storage` directory.
 
 A cartridge is a `.cvc` file. It has the program, the patterns, how the controls are wired, and how to play (`cartformat.md`).
 
