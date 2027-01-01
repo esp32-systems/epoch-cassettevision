@@ -9,7 +9,7 @@
 START is Return, SELECT Space, AUX Backspace, COURSE 1-5. Player 1 : the cursor keys or WASD, and
 K M I J ; or gamepad 1. Player 2 : gamepad 2. The dials : up and down, or the mouse. The gun : the
 mouse, and its left button.
-Print Screen (or F12) the menu, Scroll Lock the debugger, Ctrl-F12 turbo, Ctrl-Escape reset.
+Ctrl-F11 the menu, Scroll Lock the debugger, Ctrl-F12 turbo, Ctrl-Escape reset.
 Files are on the storage, or the PC (a name that is a file in the current directory, or a
 full path).
 Example : cassvision -cart game.cvc

@@ -8,7 +8,7 @@ This is an emulator for the Cassette Vision, a Japanese games console of 1981 wh
 | :-: | --- |
 | **Cartridges** | A `.cvc` file has the game, how it is wired, and how to play it. |
 | **The controls** | Levers, buttons, dials, the slide switch and the gun, with the keyboard, gamepads and mouse. |
-| **The menu (Print Screen)** | The cartridge, the slide switch, the speed, and how to play. |
+| **The menu (Ctrl-F11)** | The cartridge, the slide switch, the speed, and how to play. |
 | **The debugger (Scroll Lock)** | The registers, code disassembled, and the RAM. Step, step over, run to a breakpoint, reset. |
 | **Write your own** | An assembler, a disassembler, a tool for patterns, and a guide. |
 

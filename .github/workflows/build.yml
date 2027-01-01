@@ -60,11 +60,13 @@ jobs:
         run: CMAKE_PREFIX_PATH="$HOME/sdl" make -C source/cassvision emulator
       - name: Put it together
         run: |
-          mkdir -p out && cp build/cassvision LICENSE NOTICE documents/{enhancements,install,limits,roms,todo,usage,validation}.md out/
+          mkdir -p out && cp build/cassvision LICENSE NOTICE documents/{control,enhancements,install,limits,roms,todo,usage,validation}.md out/
           cp -r disks/carts out/
           cp -L ~/sdl/lib/libSDL3.so.0 out/
+          cp source/shared/scripts/control.py source/scripts/machine.py out/
           patchelf --set-rpath '$ORIGIN' out/cassvision
           out/cassvision --help
+          python3 -B out/control.py -h >/dev/null
           tar czf cassvision-linux.tar.gz --transform 's,^out,cassvision,' out
       - uses: actions/upload-artifact@v7
         with: { name: cassvision-linux, path: cassvision-linux.tar.gz, if-no-files-found: error }
@@ -80,7 +82,8 @@ jobs:
       - name: Build
         run: |
           make -C source/cassvision windows
-          cp LICENSE NOTICE documents/{enhancements,install,limits,roms,todo,usage,validation}.md build/windows/
+          cp LICENSE NOTICE documents/{control,enhancements,install,limits,roms,todo,usage,validation}.md build/windows/
+          cp source/shared/scripts/control.py source/scripts/machine.py build/windows/
           cp -r disks/carts build/windows/
       - uses: actions/upload-artifact@v7
         with: { name: cassvision-windows, path: build/windows, if-no-files-found: error }
@@ -95,7 +98,7 @@ jobs:
       - name: It runs
         shell: bash
         run: |
-          cd cassvision && ./cassvision.exe --help
+          cd cassvision && ./cassvision.exe --help && python -X utf8 -B control.py -h >/dev/null
           mkdir card && ./cassvision.exe -storage card -headless -frames 5 -screenshot shot.ppm
           test -s shot.ppm
 

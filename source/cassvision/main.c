@@ -10,7 +10,7 @@
 // *******************************************************************************************
 //
 //      Runs a cartridge (.cvc, documents/cartformat.md) in real time, a field every 1/59.94s. Scroll Lock
-//      stops it, in the debugger (the runtime's -debug starts it stopped), and Print Screen opens the
+//      stops it, in the debugger (the runtime's -debug starts it stopped), and Ctrl-F11 opens the
 //      menu. It has no ROM of its own : a cartridge is all there is, so it starts with the list of them.
 //
 //      In the runtime, these options can be given too (help.txt) :
@@ -116,7 +116,7 @@ int MAINPROGRAM(void) {
     #ifdef CPU_DEBUGGER
     DBGSetIdle(CTLUpdate);                                                          // Commands work in the debugger too.
     #endif
-    LOG("Cassette Vision running : Print Screen the menu, Scroll Lock the debugger");
+    LOG("Cassette Vision running : Ctrl-F11 the menu, Scroll Lock the debugger");
     if (CONGetCartridge() == NULL && framesOption == 0) MENOpenCartridges();
     while (COMAppRunning()) {
         PROFILE_START();

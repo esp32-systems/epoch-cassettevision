@@ -54,9 +54,21 @@ Espressif, who make the board's processor, have a web page called esptool-js tha
 5. Choose the file `cassvision-board.bin`, and click "Program".
 6. When it says that it has finished, unplug the board and plug it in again.
 
+### Using the launcher
+
+The steps above put this emulator on the board by itself. The launcher is a separate program that keeps up to seven emulators on the board, with a menu to choose one. **If the board has the launcher, don't use esptool for `cassvision-board.bin`, as it replaces the launcher.** Do this instead :
+
+1. If the board hasn't got the launcher yet, download `loader-board.bin` from https://github.com/esp32-systems/loader/releases/latest and put it on the board with esptool, at address 0. It replaces what is on the board now. The SD card isn't changed.
+2. Get to the launcher's menu : hold Shift while the board is switched on, or press Shift-Pause while an emulator runs.
+3. Hold Ctrl and press a number from 1 to 7, for the slot to use.
+4. Choose **Epoch Cassette Vision** in the list, and press Return. If it says GitHub, it is fetched from there, which needs a network cable in the board. Without one, first copy `cassvision-board.bin` to the folder `/systems/binaries` on the SD card.
+5. Press the slot's number to run it. It then starts by itself whenever the board is switched on, until you run another.
+
+What this emulator needs on the SD card is the same either way. To update it, press Tab in the launcher's list : that fetches newer versions, and puts them in their slots. The launcher's own guide is at https://github.com/esp32-systems/loader/blob/main/documents/usage.md
+
 ### Adding the cartridges
 
-The download has a folder called `carts`, with the 11 games in it. Put the board's SD card in your PC, make a folder called `epoch-cassettevision` on it, and copy `carts` into that. Your own cartridges (`.cvc`) can go in any folder. Then put the card back in the board. Press Print Screen for the menu, choose "Cartridge", and pick one.
+The download has a folder called `carts`, with the 11 games in it. Put the board's SD card in your PC, make a folder called `epoch-cassettevision` on it, and copy `carts` into that. Your own cartridges (`.cvc`) can go in any folder. Then put the card back in the board. Press Ctrl-F11 for the menu, choose "Cartridge", and pick one.
 
 ### Updating
 
@@ -84,7 +96,7 @@ There is nothing to install: the emulator runs from its own folder.
 
 1. Unpack the Windows download into a folder, such as `C:\cassvision`. Keep `cassvision.exe` and `SDL3.dll` together, as the program needs both.
 2. Double-click `cassvision.exe`. The 11 games are in the folder called `carts`, and your own cartridges (`.cvc`) can go there too.
-3. Press Print Screen for the menu, choose "Cartridge", and pick one.
+3. Press Ctrl-F11 for the menu, choose "Cartridge", and pick one.
 
 Windows may warn you that it doesn't recognise the program, because it isn't signed. Click "More info", then "Run anyway".
 
